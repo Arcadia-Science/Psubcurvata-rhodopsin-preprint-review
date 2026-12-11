@@ -33,7 +33,7 @@ conda activate subcurvata-review
 
 ## Data
 
-Nothing from the preprint is redistributed here, and neither is anything derived from its supplement. The supplement is CC BY-NC-ND 4.0, which doesn't allow sharing adapted material, so every output computed from it (marked † below) is generated locally when you run the scripts and is ignored by git. `scripts/00_download_data.py` fetches every input into `data/raw/`, which is also ignored by git.
+The preprint and its supplement aren't redistributed here. The supplement is CC BY-NC-ND 4.0, which doesn't allow sharing adapted material, so files computed from it (marked † below) are generated locally when you run the scripts and are ignored by git. The text of this README and of `docs/` does cite individual values from the supplement, such as TPM values and the authors' *p*-values, to support the review. `scripts/00_download_data.py` fetches every input into `data/raw/`, which is also ignored by git.
 
 | Source | What | License | How it's fetched |
 |---|---|---|---|
