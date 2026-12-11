@@ -1,11 +1,13 @@
-"""Compare the rhodopsin protein sequences and map key residues.
+"""Compare the expressed rhodopsin proteins and map key residues.
 
-Sequences come from the authors' ORF predictions on Zenodo (record 20869403, CC BY 4.0).
-Residue positions are mapped by global pairwise alignment (BLOSUM62, gap open 10, extend 1) to
+Takes the rhodopsin ORFs that 05_expression.py found expressed (results/tables/gene_rpm.csv,
+gene_type rhodopsin, at least 200 aa) from the Zenodo ORF predictions and maps residue
+positions by global pairwise alignment (BLOSUM62, gap open 10, extend 1) to
 - green proteorhodopsin EBAC31A08 (UniProt Q9F7P4): proton-pump motif D97, T101, E108;
   spectral tuning position 105 (L green, Q blue); retinal lysine K231;
 - Salinibacter ruber xanthorhodopsin (UniProt Q2S2F8): G156, the small residue that leaves
-  room for a carotenoid antenna.
+  room for a carotenoid antenna in xanthorhodopsin.
+Requires parasail (see envs/environment.yml).
 
 Outputs: results/sequences/rhodopsins.faa, results/tables/rhodopsin_pairwise_identity.csv,
 results/tables/rhodopsin_key_residues.csv
@@ -18,10 +20,12 @@ import pandas as pd
 import parasail
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # find common.py
-from common import GENES, RAW, SEQS, TABLES, read_fasta
+from common import DERIVED, RAW, SEQS, TABLES, read_fasta
 
-PR_POS = {"D97 (proton acceptor)": 97, "T101": 101, "L105 (color tuning)": 105, "E108 (proton donor)": 108, "K231 (retinal lysine)": 231}
+PR_POS = {"D97 (proton acceptor)": 97, "T101": 101, "L105 (color tuning)": 105, "E108 (proton donor)": 108,
+          "K231 (retinal lysine)": 231}
 XR_POS = {"G156 (antenna slot)": 156}
+REFS = {"S. ruber XR (Q2S2F8)": "Q2S2F8", "green PR EBAC31A08 (Q9F7P4)": "Q9F7P4"}
 
 
 def align(a, b):
@@ -48,18 +52,15 @@ def residue_at(query, ref, refpos):
 
 
 def main():
-    z = RAW / "zenodo"
-    psub = read_fasta(z / "psub_orfs_mgm_11.faa", {GENES["Ps_PPR1"], GENES["Ps_PPR2"]})
-    shyp = read_fasta(z / "shyp_orfs_mgm_11.faa", {GENES["Sh_PPR"], GENES["Sh_second_rhodopsin"]})
-    ref = {acc: "".join(open(RAW / "uniprot" / f"{acc}.fasta").read().split("\n")[1:]) for acc in ("Q2S2F8", "Q9F7P4")}
-    S = {"Ps_PPR1": psub[GENES["Ps_PPR1"]], "Ps_PPR2": psub[GENES["Ps_PPR2"]], "Sh_PPR": shyp[GENES["Sh_PPR"]],
-         "Sh_second_rhodopsin": shyp[GENES["Sh_second_rhodopsin"]], "S. ruber XR (Q2S2F8)": ref["Q2S2F8"],
-         "green PR EBAC31A08 (Q9F7P4)": ref["Q9F7P4"]}
-    S = {k: v.rstrip("*") for k, v in S.items()}
+    g = pd.read_csv(TABLES / "gene_rpm.csv")
+    g = g[(g.gene_type == "rhodopsin") & g.expressed & (g.orf_length >= 200)]
+    orfs = read_fasta(DERIVED / "rhodopsin_orfs.faa", set(g.orf))
+    S = {f"{r.label} ({r.orf})": orfs[r.orf] for r in g.itertuples()}
+    for name, acc in REFS.items():
+        S[name] = "".join((RAW / "uniprot" / f"{acc}.fasta").read_text().split("\n")[1:])
     with open(SEQS / "rhodopsins.faa", "w") as fh:
         for k, v in S.items():
-            gid = GENES.get(k, k)
-            fh.write(f">{k.replace(' ', '_')} {gid}\n{v}\n")
+            fh.write(f">{k.replace(' ', '_')}\n{v}\n")
 
     rows = [dict(a=a, b=b, aligned=n, substitutions=s, identity_pct=round(p, 1))
             for (a, b) in itertools.combinations(S, 2) for n, s, p in [identity(S[a], S[b])]]

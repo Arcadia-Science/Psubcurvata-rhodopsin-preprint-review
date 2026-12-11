@@ -1,16 +1,46 @@
 a,b,aligned,substitutions,identity_pct
-Ps_PPR1,Ps_PPR2,260,31,88.1
-Ps_PPR1,Sh_PPR,260,70,73.1
-Ps_PPR1,Sh_second_rhodopsin,255,189,25.9
-Ps_PPR1,S. ruber XR (Q2S2F8),258,158,38.8
-Ps_PPR1,green PR EBAC31A08 (Q9F7P4),229,157,31.4
-Ps_PPR2,Sh_PPR,260,76,70.8
-Ps_PPR2,Sh_second_rhodopsin,255,190,25.5
-Ps_PPR2,S. ruber XR (Q2S2F8),259,159,38.6
-Ps_PPR2,green PR EBAC31A08 (Q9F7P4),229,154,32.8
-Sh_PPR,Sh_second_rhodopsin,256,181,29.3
-Sh_PPR,S. ruber XR (Q2S2F8),260,151,41.9
-Sh_PPR,green PR EBAC31A08 (Q9F7P4),232,160,31.0
-Sh_second_rhodopsin,S. ruber XR (Q2S2F8),257,179,30.4
-Sh_second_rhodopsin,green PR EBAC31A08 (Q9F7P4),245,185,24.5
+Psub rhodopsin k123_128084_2 (k123_128084_2),Psub rhodopsin k123_140558_3 (k123_140558_3),260,31,88.1
+Psub rhodopsin k123_128084_2 (k123_128084_2),Psub rhodopsin k123_24844_2 (k123_24844_2),218,61,72.0
+Psub rhodopsin k123_128084_2 (k123_128084_2),Psub rhodopsin k123_194876_1 (k123_194876_1),255,189,25.9
+Psub rhodopsin k123_128084_2 (k123_128084_2),Shyp rhodopsin k123_94996_1 (k123_94996_1),260,70,73.1
+Psub rhodopsin k123_128084_2 (k123_128084_2),Shyp rhodopsin k123_127303_1 (k123_127303_1),260,0,100.0
+Psub rhodopsin k123_128084_2 (k123_128084_2),Shyp rhodopsin k123_151426_2 (k123_151426_2),260,31,88.1
+Psub rhodopsin k123_128084_2 (k123_128084_2),Shyp rhodopsin k123_112997_2 (k123_112997_2),255,189,25.9
+Psub rhodopsin k123_128084_2 (k123_128084_2),S. ruber XR (Q2S2F8),258,158,38.8
+Psub rhodopsin k123_128084_2 (k123_128084_2),green PR EBAC31A08 (Q9F7P4),229,157,31.4
+Psub rhodopsin k123_140558_3 (k123_140558_3),Psub rhodopsin k123_24844_2 (k123_24844_2),218,68,68.8
+Psub rhodopsin k123_140558_3 (k123_140558_3),Psub rhodopsin k123_194876_1 (k123_194876_1),255,190,25.5
+Psub rhodopsin k123_140558_3 (k123_140558_3),Shyp rhodopsin k123_94996_1 (k123_94996_1),260,76,70.8
+Psub rhodopsin k123_140558_3 (k123_140558_3),Shyp rhodopsin k123_127303_1 (k123_127303_1),260,31,88.1
+Psub rhodopsin k123_140558_3 (k123_140558_3),Shyp rhodopsin k123_151426_2 (k123_151426_2),261,0,100.0
+Psub rhodopsin k123_140558_3 (k123_140558_3),Shyp rhodopsin k123_112997_2 (k123_112997_2),255,190,25.5
+Psub rhodopsin k123_140558_3 (k123_140558_3),S. ruber XR (Q2S2F8),259,159,38.6
+Psub rhodopsin k123_140558_3 (k123_140558_3),green PR EBAC31A08 (Q9F7P4),229,154,32.8
+Psub rhodopsin k123_24844_2 (k123_24844_2),Psub rhodopsin k123_194876_1 (k123_194876_1),212,148,30.2
+Psub rhodopsin k123_24844_2 (k123_24844_2),Shyp rhodopsin k123_94996_1 (k123_94996_1),218,0,100.0
+Psub rhodopsin k123_24844_2 (k123_24844_2),Shyp rhodopsin k123_127303_1 (k123_127303_1),218,61,72.0
+Psub rhodopsin k123_24844_2 (k123_24844_2),Shyp rhodopsin k123_151426_2 (k123_151426_2),218,68,68.8
+Psub rhodopsin k123_24844_2 (k123_24844_2),Shyp rhodopsin k123_112997_2 (k123_112997_2),212,148,30.2
+Psub rhodopsin k123_24844_2 (k123_24844_2),S. ruber XR (Q2S2F8),216,121,44.0
+Psub rhodopsin k123_24844_2 (k123_24844_2),green PR EBAC31A08 (Q9F7P4),188,128,31.9
+Psub rhodopsin k123_194876_1 (k123_194876_1),Shyp rhodopsin k123_94996_1 (k123_94996_1),256,181,29.3
+Psub rhodopsin k123_194876_1 (k123_194876_1),Shyp rhodopsin k123_127303_1 (k123_127303_1),255,189,25.9
+Psub rhodopsin k123_194876_1 (k123_194876_1),Shyp rhodopsin k123_151426_2 (k123_151426_2),255,190,25.5
+Psub rhodopsin k123_194876_1 (k123_194876_1),Shyp rhodopsin k123_112997_2 (k123_112997_2),288,0,100.0
+Psub rhodopsin k123_194876_1 (k123_194876_1),S. ruber XR (Q2S2F8),257,179,30.4
+Psub rhodopsin k123_194876_1 (k123_194876_1),green PR EBAC31A08 (Q9F7P4),245,185,24.5
+Shyp rhodopsin k123_94996_1 (k123_94996_1),Shyp rhodopsin k123_127303_1 (k123_127303_1),260,70,73.1
+Shyp rhodopsin k123_94996_1 (k123_94996_1),Shyp rhodopsin k123_151426_2 (k123_151426_2),260,76,70.8
+Shyp rhodopsin k123_94996_1 (k123_94996_1),Shyp rhodopsin k123_112997_2 (k123_112997_2),256,181,29.3
+Shyp rhodopsin k123_94996_1 (k123_94996_1),S. ruber XR (Q2S2F8),260,151,41.9
+Shyp rhodopsin k123_94996_1 (k123_94996_1),green PR EBAC31A08 (Q9F7P4),232,160,31.0
+Shyp rhodopsin k123_127303_1 (k123_127303_1),Shyp rhodopsin k123_151426_2 (k123_151426_2),260,31,88.1
+Shyp rhodopsin k123_127303_1 (k123_127303_1),Shyp rhodopsin k123_112997_2 (k123_112997_2),255,189,25.9
+Shyp rhodopsin k123_127303_1 (k123_127303_1),S. ruber XR (Q2S2F8),258,158,38.8
+Shyp rhodopsin k123_127303_1 (k123_127303_1),green PR EBAC31A08 (Q9F7P4),229,157,31.4
+Shyp rhodopsin k123_151426_2 (k123_151426_2),Shyp rhodopsin k123_112997_2 (k123_112997_2),255,190,25.5
+Shyp rhodopsin k123_151426_2 (k123_151426_2),S. ruber XR (Q2S2F8),259,159,38.6
+Shyp rhodopsin k123_151426_2 (k123_151426_2),green PR EBAC31A08 (Q9F7P4),229,154,32.8
+Shyp rhodopsin k123_112997_2 (k123_112997_2),S. ruber XR (Q2S2F8),257,179,30.4
+Shyp rhodopsin k123_112997_2 (k123_112997_2),green PR EBAC31A08 (Q9F7P4),245,185,24.5
 S. ruber XR (Q2S2F8),green PR EBAC31A08 (Q9F7P4),231,153,33.8

@@ -1,0 +1,9 @@
+species,factor,on_in,off_in,contigs
+P. subcurvata,light,blue,green,3219
+P. subcurvata,light,green,blue,1423
+P. subcurvata,iron,low Fe,high Fe,3
+P. subcurvata,iron,high Fe,low Fe,17
+S. hyperborea,light,blue,green,7
+S. hyperborea,light,green,blue,9
+S. hyperborea,iron,low Fe,high Fe,0
+S. hyperborea,iron,high Fe,low Fe,76

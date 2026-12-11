@@ -1,7 +1,11 @@
-"""Shared paths, library metadata and helpers for the reanalysis scripts."""
+"""Shared paths, library metadata and helpers for the reanalysis scripts.
+
+Every input is openly licensed or unrestricted: NCBI SRA reads and metadata, the authors'
+Zenodo record (CC BY 4.0), UniProt (CC BY 4.0) and NCBI GenBank/BLAST. Nothing from the
+preprint or its supplement is used.
+"""
 import json
-import pickle
-import zipfile
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -9,56 +13,32 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
+READS = DATA / "reads"
 DERIVED = DATA / "derived"
 RESULTS = ROOT / "results"
 TABLES = RESULTS / "tables"
 FIGURES = RESULTS / "figures"
 SEQS = RESULTS / "sequences"
-for p in (RAW, DERIVED, TABLES, FIGURES, SEQS):
+for p in (RAW, READS, DERIVED, TABLES, FIGURES, SEQS):
     p.mkdir(parents=True, exist_ok=True)
 
-PREPRINT_DOI = "10.64898/2026.11.24.768933"
+BIOPROJECT = "PRJNA1476717"
 ZENODO_RECORD = "20869403"
-
-# Library design from Supplemental Table 1D (three biological replicates per treatment).
-PSUB = {
-    "B/R, low Fe": ["L_1", "L_3", "L_5"],
-    "B/R, high Fe": ["L_2", "L_4", "L_6"],
-    "Green, low Fe": ["L_7", "L_9", "L_11"],
-    "Green, high Fe": ["L_8", "L_10", "L_12"],
-}
-SHYP = {
-    "B/R, low Fe": ["L_13", "L_15", "L_17"],
-    "B/R, high Fe": ["L_14", "L_16", "L_18"],
-    "Green, low Fe": ["L_19", "L_21", "L_23"],
-    "Green, high Fe": ["L_20", "L_22", "L_24"],
-}
-
-# Gene IDs named in the preprint (the paper writes gene_X for the assembly's k123_X ORFs).
-GENES = {
-    "Ps_PPR1": "k123_128084_2",
-    "Ps_PPR2": "k123_140558_3",
-    "Sh_PPR": "k123_94996_1",
-    "Sh_second_rhodopsin": "k123_112997_2",  # not discussed in the preprint
-    "Ps_psbA_BR_contig": "k123_147945_3",
-    "Ps_psbA_green_contig": "k123_6632_3",
-    "Ps_VDE": "k123_125761_4",
-    "Ps_ZEP3": "k123_85222_3",
-    "Ps_PPA": "k123_155322_1",
-    "Sh_RDH5": "k123_100515_5",
-}
+SPECIES_CODE = {"P. subcurvata": "psub", "S. hyperborea": "shyp"}
+TREATMENTS = ["Blue, low Fe", "Blue, high Fe", "Green, low Fe", "Green, high Fe"]
+UA = {"User-Agent": "Psubcurvata-rhodopsin-preprint-review (Arcadia Science)"}
 
 
-def flat(groups):
-    return [lib for libs in groups.values() for lib in libs]
+def libraries():
+    """Library table written by 00_download_data.py from the SRA experiment titles."""
+    p = TABLES / "libraries.csv"
+    if not p.exists():
+        raise SystemExit(f"Missing {p}. Run scripts/00_download_data.py first.")
+    return pd.read_csv(p)
 
 
-def light_sets(groups):
-    br = groups["B/R, low Fe"] + groups["B/R, high Fe"]
-    g = groups["Green, low Fe"] + groups["Green, high Fe"]
-    lo = groups["B/R, low Fe"] + groups["Green, low Fe"]
-    hi = groups["B/R, high Fe"] + groups["Green, high Fe"]
-    return {"BR": br, "G": g, "lowFe": lo, "highFe": hi}
+def reads_path(lib):
+    return READS / f"{lib}.fa"
 
 
 def read_fasta(path, keep=None):
@@ -77,42 +57,14 @@ def read_fasta(path, keep=None):
     return seqs
 
 
-def supplement_workbook():
-    """Path of the supplemental-tables workbook, unzipped from the bioRxiv download."""
-    z = RAW / "biorxiv" / "media-2.zip"
-    out = DERIVED / "supplement"
-    hits = [p for p in out.rglob("*.xlsx") if "__MACOSX" not in str(p)] if out.exists() else []
-    if not hits:
-        if not z.exists():
-            raise SystemExit(f"Missing {z}. Run scripts/00_download_data.py first (see its instructions).")
-        zipfile.ZipFile(z).extractall(out)
-        hits = [p for p in out.rglob("*.xlsx") if "__MACOSX" not in str(p)]
-    return hits[0]
+def contig_of(orf_id):
+    """ORF ids in the Zenodo files are <contig>_<n>, e.g. k123_128084_2 is on contig k123_128084."""
+    return orf_id.rsplit("_", 1)[0]
 
 
-def load_tpm(species):
-    """Per-gene TPM table (Supplemental Table 1E or 1F), as written by 01_parse_supplement.py."""
-    p = DERIVED / f"tpm_{species}.pkl"
-    if not p.exists():
-        raise SystemExit(f"Missing {p}. Run scripts/01_parse_supplement.py first.")
-    return pd.read_pickle(p)
-
-
-def lineage_group(df):
-    """Collapse each gene's EUKulele lineage into five broad groups."""
-    lin = df["lineage"].astype(str)
-    out = pd.Series("Other / unassigned", index=df.index)
-    out[lin.str.contains("Ciliophora")] = "Ciliate"
-    out[lin.str.contains("Dinoflagellata")] = "Dinoflagellate (label)"
-    out[lin.str.contains("Bacillariophyta")] = "Other diatom"
-    out[lin.str.contains("Pseudo-nitzschia")] = "Pseudo-nitzschia"
-    return out
+def run(cmd):
+    subprocess.run(cmd, shell=True, check=True)
 
 
 def save_json(obj, path):
     Path(path).write_text(json.dumps(obj, indent=1))
-
-
-def save_pickle(obj, path):
-    with open(path, "wb") as fh:
-        pickle.dump(obj, fh)
