@@ -114,4 +114,6 @@ Questions, corrections, and pull requests are welcome, especially from the prepr
 
 ## License
 
-Code is released under the MIT License (see `LICENSE`). Derived sequences in `results/sequences/rhodopsins.faa` come from the authors' Zenodo record (CC BY 4.0); please cite Zepernick et al. if you use them.
+The code in `scripts/` is released under the MIT License (see `LICENSE`). The MIT License doesn't cover anything from the preprint or its supplement. Values from the supplement cited in this README and in `docs/` remain the authors' work under CC BY-NC-ND 4.0; please cite Zepernick et al. for them.
+
+Derived sequences in `results/sequences/rhodopsins.faa` come from the authors' Zenodo record (CC BY 4.0); please cite Zepernick et al. if you use them.
