@@ -1,0 +1,7 @@
+protein,length,D97 (proton acceptor),T101,L105 (color tuning),E108 (proton donor),K231 (retinal lysine),G156 (antenna slot)
+Ps_PPR1,260,D,T,L,E,K,W
+Ps_PPR2,261,D,T,L,E,K,W
+Sh_PPR,262,D,T,L,E,K,W
+Sh_second_rhodopsin,288,N,D,L,Q,K,G
+S. ruber XR (Q2S2F8),273,D,T,L,E,K,G
+green PR EBAC31A08 (Q9F7P4),249,D,T,L,E,K,P

@@ -1,0 +1,20 @@
+# Downloaded and intermediate data are not redistributed; scripts/00_download_data.py fetches them.
+data/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# Outputs derived from the bioRxiv supplement (CC BY-NC-ND 4.0): generated locally, not redistributed
+results/figures/library_composition_and_switch_genes.png
+results/tables/key_gene_means.csv
+results/tables/psbA_contigs_psub.csv
+results/tables/reported_anova.csv
+results/tables/reported_tukey.csv
+results/tables/rhodopsin_expression.csv
+results/tables/rhodopsin_fold_changes.csv
+results/tables/stats_checks.csv
+results/tables/switch_gene_counts.csv
+results/tables/switch_genes_psub_light.csv
+results/tables/taxon_share_psub.csv
+results/tables/taxon_share_shyp.csv
