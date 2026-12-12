@@ -115,4 +115,4 @@ Questions, corrections, and pull requests are welcome, especially from the prepr
 
 ## License
 
-The code in `scripts/` is released under the MIT License (see `LICENSE`). The rhodopsin sequences in `results/sequences/rhodopsins.faa` and the gene tables in `results/tables/` are derived from the Zenodo record above, which is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); we extracted, translated and aligned sequences and counted reads against them. Please cite that record if you use them.
+The code in `scripts/` is released under the MIT License (see `LICENSE`). The rhodopsin sequences in `results/sequences/rhodopsins.faa` and the gene tables in `results/tables/` are derived from the Zenodo record above, which is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); we extracted and aligned its sequences and counted SRA reads against them. Please cite that record if you use them.
