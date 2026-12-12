@@ -5,7 +5,7 @@ with DIAMOND blastp (--more-sensitive, e-value <= 1e-10):
 - Q2S2F8, Salinibacter ruber xanthorhodopsin, and Q9F7P4, green proteorhodopsin EBAC31A08
   (microbial rhodopsins);
 - A0T0G9, Phaeodactylum tricornutum PsbA (photosystem II D1, a plastid gene).
-Requires DIAMOND on PATH (see envs/environment.yml).
+Requires DIAMOND on PATH (see environment.yml).
 
 Outputs: results/tables/gene_candidates.csv, data/derived/rhodopsin_orfs.faa
 """

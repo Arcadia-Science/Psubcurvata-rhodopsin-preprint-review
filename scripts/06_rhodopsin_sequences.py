@@ -7,7 +7,7 @@ positions by global pairwise alignment (BLOSUM62, gap open 10, extend 1) to
   spectral tuning position 105 (L green, Q blue); retinal lysine K231;
 - Salinibacter ruber xanthorhodopsin (UniProt Q2S2F8): G156, the small residue that leaves
   room for a carotenoid antenna in xanthorhodopsin.
-Requires parasail (see envs/environment.yml).
+Requires parasail (see environment.yml).
 
 Outputs: results/sequences/rhodopsins.faa, results/tables/rhodopsin_pairwise_identity.csv,
 results/tables/rhodopsin_key_residues.csv

@@ -2,7 +2,7 @@
 
 Uses fastq-dump on the NCBI-hosted SRA-lite URL (found with NCBI's locate service), so no
 full download is needed. Each library is written to data/reads/<library>.fa.
-Requires sra-tools on PATH (see envs/environment.yml).
+Requires sra-tools on PATH (see environment.yml).
 """
 import sys
 from pathlib import Path
