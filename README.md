@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repo reanalyzes the open data released with a bioRxiv preprint on diatom rhodopsins: Zepernick et al. (2026), doi [10.64898/2026.11.24.768933](https://doi.org/10.64898/2026.11.24.768933). It asks one question of those data: which organisms are in each RNA-seq library, and which rhodopsin genes go with them?
+This repo reanalyzes the open data released with a bioRxiv preprint on diatom rhodopsins: Zepernick et al. (2026), doi [10.64898/2026.11.24.768933](https://doi.org/10.64898/2026.11.24.768933). It asks one question of those data: which organisms are in each RNA-seq library, and which rhodopsin genes go with them? We're grateful to the authors for sharing their raw reads and assemblies so openly, which made this possible.
 
 It uses only openly licensed or unrestricted material: the raw reads and their metadata in NCBI SRA (BioProject [PRJNA1476717](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1476717)), the authors' coassemblies and ORF predictions on Zenodo (record [20869403](https://zenodo.org/records/20869403), CC BY 4.0), UniProt references, and NCBI GenBank and BLAST. It doesn't use the preprint's text, figures, or supplementary files.
 
@@ -19,7 +19,7 @@ Each library's species, light color, and iron condition come from its SRA experi
 
 ## What the open data show
 
-1. **The six blue-light *P. subcurvata* libraries are mostly another diatom.** In those libraries, 0.8–1.5% of 18S rRNA reads match *P. subcurvata* and 55–65% match the *Nitzschia* clade. In the six green-light libraries, 38–47% match *P. subcurvata* and 1.6–6.8% match the *Nitzschia* clade. By megablast, an 18S consensus built from a blue library (L_2) is 99.8% identical to an unnamed diatom (Bacillariophyta sp. W5-1) and 99.3% identical to *Nitzschia capitellata*, *N. laevis*, and *N. reversa*; one built from a green library (L_7) is 99.9% identical to *P. subcurvata* strain UNC1409.
+1. **Most 18S reads in the six blue-light *P. subcurvata* libraries come from another diatom.** In those libraries, 0.8–1.5% of 18S rRNA reads match *P. subcurvata* and 55–65% match the *Nitzschia* clade. In the six green-light libraries, 38–47% match *P. subcurvata* and 1.6–6.8% match the *Nitzschia* clade. By megablast, an 18S consensus built from a blue library (L_2) is 99.8% identical to an unnamed diatom (Bacillariophyta sp. W5-1) and 99.3% identical to *Nitzschia capitellata*, *N. laevis*, and *N. reversa*; one built from a green library (L_7) is 99.9% identical to *P. subcurvata* strain UNC1409.
 2. **Two rhodopsins in the *P. subcurvata* coassembly split by light.** ORF k123_140558_3 has 27–737 reads per million (RPM) in blue libraries and 0–11 in green ones. ORF k123_128084_2 has 58–183 RPM in green libraries and 0–2 in blue ones. The two proteins are 88.1% identical. By megablast, the green-light contig (k123_128084) is 99.7% identical to the GenBank rhodopsin of *P. subcurvata* strain UNC1901, while the blue-light contig (k123_140558) is at most 92.5% identical to any GenBank sequence, with *Pseudo-nitzschia granii* and *P. subcurvata* rhodopsins as its closest matches.
 3. **The split covers thousands of contigs, and only light.** 3,219 contigs of the *P. subcurvata* coassembly average at least 10 RPM in the blue libraries with under 1 RPM in every green library, and 1,423 show the reverse. Splitting the same libraries by iron gives 3 and 17. Plastid *psbA* follows the same pattern: the main blue *psbA* contig (k123_147945) has 2,809–4,416 RPM in blue libraries and 0–61 in green ones. By megablast it best matches *Nitzschia*-group plastid genomes (84.5–87.2% identity over about 4 kb). The top full-length *psbA* contig that's higher in green than blue libraries (k123_17863, 8–20 RPM in green libraries) instead best matches *Pseudo-nitzschia* plastid genomes (95.8%).
 4. **The same pair of rhodopsins shows up in two *S. hyperborea* libraries, each with the matching organism.** The *S. hyperborea* coassembly carries exact copies of both proteins. The blue-light copy (k123_151426_2) reaches 69 RPM in library L_18, where 54% of 18S reads match the *Nitzschia* clade, and stays at 6 RPM or below elsewhere. The green-light copy (k123_127303_1) reaches 27 RPM in L_14, the *S. hyperborea* library with the most *P. subcurvata* 18S (4.3%), and stays at 3 RPM or below elsewhere. So the blue-light rhodopsin travels with the *Nitzschia*-clade diatom and the green-light one with *P. subcurvata*, in a second set of cultures.
@@ -92,6 +92,19 @@ python scripts/07_blast_checks.py
 
 We ran the full pipeline on a Linux machine with 2 CPU cores and 8 GB of memory in about 25 minutes, most of it streaming reads and mapping. Software versions: Python 3.13, pandas 3.1, sra-tools 3.4.1, minimap2 2.31, samtools 1.25, DIAMOND 2.2.9, parasail 1.3.4.
 
+## Authors
+
+- Cameron MacQuarrie (Arcadia Science) conceived and directed this reanalysis.
+- Claude Opus 5.5 (Anthropic), using the Claude Science plugin, did the analysis described under AI use.
+
+## Citation
+
+If you use this reanalysis, please also cite the original work and data:
+
+- Zepernick et al. (2026). Preprint on bioRxiv. https://doi.org/10.64898/2026.11.24.768933
+- Zepernick, B. (2026). Southern Ocean Diatom Isolate Transcriptomic Coassemblies [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20869403. Licensed under CC BY 4.0.
+- Raw reads: NCBI SRA BioProject PRJNA1476717.
+
 ## AI use
 
 This analysis was carried out with Claude Opus 5.5 (Anthropic), using the Claude Science plugin, under the direction of Cameron MacQuarrie. Claude retrieved the data, wrote and ran the analysis code, made the figures, and drafted this README. Every number reported here comes from the scripts in this repo, and rerunning them reproduces the outputs in `results/`.
@@ -102,4 +115,4 @@ Questions, corrections, and pull requests are welcome, especially from the prepr
 
 ## License
 
-The code in `scripts/` is released under the MIT License (see `LICENSE`). The sequences in `results/sequences/rhodopsins.faa` come from the authors' Zenodo record (CC BY 4.0); please cite that record if you use them.
+The code in `scripts/` is released under the MIT License (see `LICENSE`). The rhodopsin sequences in `results/sequences/rhodopsins.faa` and the gene tables in `results/tables/` are derived from the Zenodo record above, which is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); we extracted, translated and aligned sequences and counted reads against them. Please cite that record if you use them.
