@@ -57,5 +57,5 @@ SRA BioProject PRJNA1476717 holds 24 RNA-seq runs, 12 per species. Each run's ex
 - One million reads per library, enough for highly expressed genes but not for rare transcripts.
 - Residual 18S reads in polyA-selected RNA-seq give a relative signal, not cell counts, and 18S copy number differs between species.
 - A fixed panel of 36 18S references; 7 to 37% of 18S reads per library are ambiguous between groups.
-- The reads can't distinguish a culture taken over by another diatom from a sample swap or contamination during library prep.
+- The reads can't tell whether another diatom in the non-axenic cultures came to dominate under blue light, or whether the difference arose during sample handling or library prep. Only the authors' records or the cultures themselves can.
 - Residue assignments come from pairwise alignment to two reference proteins. Whether tryptophan at the G156 position blocks an antenna in these diatom rhodopsins hasn't been tested.

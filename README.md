@@ -21,7 +21,7 @@ The full write-up, including questions for the authors, is in [`results/REPORT.m
 - **More to find.** The most highly expressed *S. hyperborea* rhodopsin has the motif of sodium-pumping rhodopsins.
 
 **Open points**
-- **Culture identity under blue light.** In the six blue-light *P. subcurvata* libraries, 0.8–1.5% of 18S reads match *P. subcurvata* and 55–65% match the *Nitzschia* clade, compared with 38–47% *P. subcurvata* under green light.
+- **Which diatom dominates under blue light.** In the six blue-light *P. subcurvata* libraries, 0.8–1.5% of 18S reads match *P. subcurvata* and 55–65% match the *Nitzschia* clade, compared with 38–47% *P. subcurvata* under green light.
 - **Which organism each rhodopsin comes from.** The blue-light rhodopsin is at most 92.5% identical to any GenBank sequence. In the *S. hyperborea* libraries, copies of the blue-light and green-light rhodopsins are each expressed only in the one library that carries the matching organism's 18S.
 
 ## Layout
@@ -73,7 +73,7 @@ The analysis code was written and run with Claude Opus 5.5 (Anthropic), using th
 
 - One million reads per library covers highly expressed genes but not rare transcripts.
 - Residual 18S reads in polyA-selected RNA-seq give relative signal, not cell counts.
-- The reads can't distinguish a culture taken over by another diatom from a sample swap or contamination during library prep.
+- The reads can't tell whether another diatom in the non-axenic cultures came to dominate under blue light, or whether the difference arose during sample handling or library prep. Only the authors' records or the cultures themselves can.
 - In library L_20, 80% of 18S-like reads match none of our references.
 
 ## Data sources and licensing
